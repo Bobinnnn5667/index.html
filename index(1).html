@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR ROSE 💌</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(135deg,#ffd6e8,#ffe9f3,#fff8fc);display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;position:relative}
+body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1px);background-size:40px 40px}
+.envelope{width:340px;height:220px;background:linear-gradient(#fffafc,#ffe6ef);border:2px solid #f5a8bf;border-radius:16px;position:relative;display:flex;justify-content:center;align-items:center;cursor:pointer;overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,.25);transition:.4s}
+.envelope:hover{transform:scale(1.04)}
+.flap{position:absolute;top:0;left:0;width:100%;height:120px;background:linear-gradient(#ffb6c9,#f37a9d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:1s;z-index:2}
+.envelope:after{content:"❤";position:absolute;width:70px;height:70px;border-radius:50%;background:#d72660;color:#fff;display:flex;justify-content:center;align-items:center;font-size:30px;z-index:3}
+.click-text{position:absolute;bottom:15px;color:#b03060;font-weight:bold}
+.letter{display:none;width:90%;max-width:900px;height:80vh;background:#fffdf9;padding:40px;box-sizing:border-box;border-radius:20px;overflow-y:auto;border:2px solid #f7bfd2;box-shadow:0 25px 60px rgba(0,0,0,.3)}
+.letter h1{text-align:center;color:#c2185b}
+.letter p{font-size:20px;line-height:1.8}
+.letter::-webkit-scrollbar{width:10px}.letter::-webkit-scrollbar-thumb{background:#d72660;border-radius:10px}.letter::-webkit-scrollbar-track{background:#ffe6ef}
+.hearts,.roses{position:fixed;inset:0;pointer-events:none}
+.hearts span,.roses span{position:absolute;bottom:-40px;animation:float linear forwards}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="envelope" id="envelope">
+<div class="flap" id="flap"></div>
+<div class="click-text">Click me 💌</div>
+</div>
+
+<div class="letter" id="letter">
+<h1>Confession Letter ❤️</h1>
+<p>Hi Rose💕.</p>
+<p>hi rosee, there’s something i want to confess, i made this message to confess my feelings for you,i like you rose. And i really do. I don’t know exactly when it started but i’ve caught me smiling a little more when you’re around and even when where texting each other or sending each other some reels in ig or tiktok. There’s just something about you rose. and i know na nakaka bigla tong message ko para sayo but hindi kona kaya pang itago yung nararamdaman ko para sayo. There are many reasons to why i like you rose from the vibe you give me and the smile you put on my face and your kindness and everything about you, the excitement i felt when i’m talking to you kahit na minsan ang boring ko, kinakausap mo padin ako kahit ganon, and i really appreciate you rose kasi kahit na ganon kinakausap mo padin ako. i’m not expecting or trying to pressure you, i just wanted to let you know how i feel about you rose..</p>
+<p style="text-align:center;color:#c2185b"><i>Forever yours 💖</i></p>
+</div>
+
+<div class="hearts" id="hearts"></div>
+<div class="roses" id="roses"></div>
+<audio id="bgMusic">
+    <source src="I Wanna Be Yours.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const envelope=document.getElementById('envelope');
+const flap=document.getElementById('flap');
+const letter=document.getElementById('letter');
+const music=document.getElementById('bgMusic');
+const hearts=document.getElementById('hearts');
+const roses=document.getElementById('roses');
+
+envelope.onclick=()=>{
+ flap.style.transform='rotateX(180deg)';
+ setTimeout(()=>{
+   envelope.style.display='none';
+   letter.style.display='block';
+   music.play().catch(()=>{});
+ },900);
+};
+
+setInterval(()=>{
+ let h=document.createElement('span');
+ h.textContent='❤';
+ h.style.left=Math.random()*100+'%';
+ h.style.fontSize=(18+Math.random()*18)+'px';
+ h.style.color='#ff5f9e';
+ h.style.animationDuration=(5+Math.random()*3)+'s';
+ hearts.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},400);
+
+setInterval(()=>{
+ let r=document.createElement('span');
+ r.textContent='🌹';
+ r.style.left=Math.random()*100+'%';
+ r.style.fontSize=(26+Math.random()*12)+'px';
+ r.style.animationDuration=(7+Math.random()*3)+'s';
+ roses.appendChild(r);
+ setTimeout(()=>r.remove(),10000);
+},800);
+</script>
+</body>
+</html>
